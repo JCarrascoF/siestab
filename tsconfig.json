@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "target": "es2022",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "outDir": "build",
+    "rootDir": ".",
+    "types": ["webextension-polyfill"]
+  },
+  "include": [
+    "manifest.json",
+    "src/**/*.ts",
+    "src/**/*.html"
+  ],
+  "exclude": ["node_modules", "build"]
+}

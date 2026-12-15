@@ -1,0 +1,32 @@
+{
+  "name": "siestab",
+  "version": "1.0.0",
+  "description": "Proactive Firefox MV3 tab suspender that frees RAM by putting inactive tabs to sleep",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JCarrascoF/siestab.git"
+  },
+  "keywords": [
+    "firefox",
+    "webextension",
+    "mv3",
+    "tabs",
+    "memory",
+    "suspend"
+  ],
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc && node esbuild.config.mjs && mkdir -p build/icons && cp src/popup/popup.html src/popup/popup.css build/src/popup/ && cp icons/logo.svg build/icons/",
+    "watch": "tsc --watch"
+  },
+  "devDependencies": {
+    "@types/webextension-polyfill": "^0.12.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.0"
+  },
+  "dependencies": {
+    "webextension-polyfill": "^0.12.0"
+  }
+}
