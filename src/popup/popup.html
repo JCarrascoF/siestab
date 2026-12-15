@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="popup-header">
+    <div class="brand">
+      <svg class="brand-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+      </svg>
+      <h1>siestab</h1>
+    </div>
+    <button class="icon-btn" id="close" title="Close" aria-label="Close">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+      </svg>
+    </button>
+  </header>
+
+  <main class="popup-main">
+    <section class="stats-grid" aria-label="Tab summary">
+      <div class="stat-card">
+        <span class="stat-value" id="stat-total">-</span>
+        <span class="stat-label">Open</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="stat-suspended">-</span>
+        <span class="stat-label">Suspended</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value stat-value-accent" id="stat-ready">-</span>
+        <span class="stat-label">Ready</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-row">
+        <span class="section-label">Suspend after</span>
+        <div class="timeout-control" id="timeout-view">
+          <span id="timeout-display" class="timeout-value">5 min</span>
+          <button class="icon-btn" id="timeout-edit" title="Edit timeout" aria-label="Edit timeout">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="edit-row hidden" id="timeout-edit-row">
+        <input type="number" id="timeout-input" min="1" max="1440" aria-label="Timeout in minutes" />
+        <button class="icon-btn icon-btn-primary" id="timeout-save" title="Save" aria-label="Save timeout">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+        </button>
+        <button class="icon-btn" id="timeout-cancel" title="Cancel" aria-label="Cancel">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-row">
+        <h2 class="section-label">Whitelist</h2>
+        <button class="icon-btn" id="whitelist-edit" title="Add domain" aria-label="Add domain">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" /><path d="M12 5v14" />
+          </svg>
+        </button>
+      </div>
+      <form id="add-whitelist-form" class="edit-row hidden">
+        <input type="text" id="whitelist-input" placeholder="example.com" aria-label="Domain to whitelist" />
+        <button type="submit" class="icon-btn icon-btn-primary" title="Add" aria-label="Save domain">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="whitelist-cancel" title="Cancel" aria-label="Cancel">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </form>
+      <ul id="whitelist-list" class="whitelist-list"></ul>
+      <p id="whitelist-empty" class="empty-hint hidden">No domains whitelisted</p>
+    </section>
+
+    <section class="section actions-section">
+      <button id="suspend-all" class="btn-primary">Suspend all inactive now</button>
+      <button id="whitelist-current" class="btn-secondary">Whitelist this site</button>
+    </section>
+
+    <section id="debug-panel" class="debug-panel hidden" aria-label="Tab inspector">
+      <ul id="debug-list" class="debug-list"></ul>
+    </section>
+  </main>
+
+  <footer class="popup-footer">
+    <span id="status" class="status-text"></span>
+    <button
+      type="button"
+      id="debug-toggle"
+      class="inspector-toggle"
+      aria-expanded="false"
+      aria-controls="debug-panel"
+    >
+      <span>Inspector</span>
+      <svg class="chevron-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
