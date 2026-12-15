@@ -3,3 +3,4 @@ build/
 *.zip
 *.xpi
 .DS_Store
+.subagents/
