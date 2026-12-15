@@ -22,29 +22,42 @@ npm run build    # tsc + esbuild (background & popup) + copy HTML/CSS → build/
 ```
 Load in Firefox: `about:debugging` → "Load Temporary Add-on" → select `build/manifest.json`.
 
-## Versioning & Release Workflow (AMO)
-Mozilla Add-ons (AMO) **rejects duplicate version numbers**, so every new build submitted for signing must bump the version:
+## Branching & Commit Convention
+- `main` only moves via PR merge; never push directly to `main`.
+- Branch naming:
+  - `feat/<scope>` — new feature
+  - `fix/<scope>` — bug fix
+  - `docs/<scope>` — documentation only
+  - `chore/<scope>` — infrastructure (CI, pipeline, tooling, UI cleanup)
+  - `chore/release-vX.Y.Z` — dedicated release branch from `main` (version bump only)
+- Atomic commits: `<type>(<scope>): <desc>` (imperative, lowercase, no trailing period), with `<type>` in `feat`, `fix`, `docs`, `test`, `refactor`, `chore`.
+- Branch names, commit messages, and PR titles/descriptions are written in English.
 
-1. **Bump version** (SemVer `MAJOR.MINOR.PATCH`) in **both**:
+## Versioning & Release Workflow (AMO)
+Mozilla Add-ons (AMO) **rejects duplicate version numbers**, so every new build submitted for signing must bump the version. Feature/fix/chore branches (`feat/*`, `fix/*`, `docs/*`, `chore/*`) **must not** bump versions. Releases are automated via GitHub Actions on merge to `main`:
+
+1. **Create a release branch** from `main`: `chore/release-vX.Y.Z`.
+2. **Bump version** (SemVer `MAJOR.MINOR.PATCH`) in **both**:
    - `manifest.json` (`"version"`)
    - `package.json` (`"version"`)
-2. **Build**:
+3. **Verify locally**:
    ```bash
-   npm run build
+   npx tsc --noEmit && npm run build
    ```
-3. **Package for AMO** (do not commit `.zip` files to git):
-   - Extension package (`manifest.json` at zip root):
-     ```bash
-     rm -f siestab.zip && (cd build && zip -r ../siestab.zip . -x "*.DS_Store")
-     ```
-   - Source code package (required by AMO because of `tsc` + `esbuild`):
-     ```bash
-     rm -f siestab-source.zip && zip -r siestab-source.zip README.md README.en.md LICENSE manifest.json package.json package-lock.json tsconfig.json esbuild.config.mjs icons src -x "*.DS_Store"
-     ```
-4. **Commit & tag**:
-   ```bash
-   git add -A && git commit -m "chore(release): vX.Y.Z" && git tag vX.Y.Z
-   ```
+4. **Commit & open a PR to `main`**:
+   - Commit with `chore(version): bump to vX.Y.Z` (do **not** create the git tag on the branch).
+   - `.github/workflows/ci.yml` runs `tsc --noEmit`, `npm run build`, and verifies `package.json` and `manifest.json` versions match.
+5. **Merge into `main`**:
+   - `.github/workflows/main.yml` runs quality checks, automatically creates and pushes tag `vX.Y.Z` if it does not exist yet, and triggers `.github/workflows/release.yml`.
+   - `.github/workflows/release.yml` builds the extension, packages `siestab.zip` and `siestab-source.zip`, and creates the GitHub Release with both archives attached.
+6. **Submit to AMO**:
+   - Download `siestab.zip` and `siestab-source.zip` from the GitHub Release and upload them to Mozilla Add-ons.
+
+Manual packaging fallback (do not commit `.zip` files to git):
+```bash
+rm -f siestab.zip && (cd build && zip -r ../siestab.zip . -x "*.DS_Store")
+rm -f siestab-source.zip && zip -r siestab-source.zip README.md README.en.md LICENSE manifest.json package.json package-lock.json tsconfig.json esbuild.config.mjs icons src -x "*.DS_Store"
+```
 
 ## Key Guidelines
 - Import `browser` from `webextension-polyfill` (never raw globals)
