@@ -1,0 +1,74 @@
+name: release
+
+# Every v* tag on main -> build + package AMO zips + create GitHub Release.
+# Also callable via workflow_call from main.yml after auto-tag.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_call:
+    inputs:
+      tag:
+        description: 'App release tag to build and publish (defaults to github.ref_name)'
+        required: false
+        type: string
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Resolve tag
+        id: resolve
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          TAG="${INPUT_TAG:-$REF_NAME}"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Verify version matches tag
+        env:
+          EXPECTED_VER: ${{ steps.resolve.outputs.version }}
+        run: |
+          PKG_VER=$(node -p "require('./package.json').version")
+          MAN_VER=$(node -p "require('./manifest.json').version")
+          if [ "$PKG_VER" != "$EXPECTED_VER" ] || [ "$MAN_VER" != "$EXPECTED_VER" ]; then
+            echo "Version mismatch: tag=$EXPECTED_VER, package.json=$PKG_VER, manifest.json=$MAN_VER"
+            exit 1
+          fi
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Package AMO archives
+        run: |
+          rm -f siestab.zip siestab-source.zip
+          (cd build && zip -r ../siestab.zip . -x "*.DS_Store")
+          zip -r siestab-source.zip README.md README.en.md LICENSE manifest.json package.json package-lock.json tsconfig.json esbuild.config.mjs icons src -x "*.DS_Store"
+
+      - name: Create GitHub Release
+        env:
+          TAG: ${{ steps.resolve.outputs.tag }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          PRERELEASE=""
+          if [[ "$TAG" == *-* ]]; then
+            PRERELEASE="--prerelease"
+          fi
+          gh release create "$TAG" \
+            siestab.zip \
+            siestab-source.zip \
+            --title "$TAG" \
+            --generate-notes \
+            $PRERELEASE
