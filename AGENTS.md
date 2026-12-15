@@ -50,8 +50,9 @@ Mozilla Add-ons (AMO) **rejects duplicate version numbers**, so every new build 
 5. **Merge into `main`**:
    - `.github/workflows/main.yml` runs quality checks, automatically creates and pushes tag `vX.Y.Z` if it does not exist yet, and triggers `.github/workflows/release.yml`.
    - `.github/workflows/release.yml` builds the extension, packages `siestab.zip` and `siestab-source.zip`, and creates the GitHub Release with both archives attached.
-6. **Submit to AMO**:
-   - Download `siestab.zip` and `siestab-source.zip` from the GitHub Release and upload them to Mozilla Add-ons.
+6. **Submit to AMO** (automated):
+   - The `submit-amo` job in `.github/workflows/release.yml` downloads `siestab.zip` from the GitHub Release and submits it via `web-ext sign --channel=listed`, using the `AMO_JWT_ISSUER` / `AMO_JWT_SECRET` repository secrets. The submitted version goes to Mozilla review.
+   - Manual fallback: download `siestab.zip` and `siestab-source.zip` from the GitHub Release and upload them to Mozilla Add-ons.
 
 Manual packaging fallback (do not commit `.zip` files to git):
 ```bash
