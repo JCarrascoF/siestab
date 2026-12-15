@@ -1,0 +1,31 @@
+name: Quality check
+description: Install deps, type-check, build, and verify package.json / manifest.json version sync
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@v4
+
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+        cache: npm
+
+    - run: npm ci
+      shell: bash
+
+    - run: npx tsc --noEmit
+      shell: bash
+
+    - run: npm run build
+      shell: bash
+
+    - name: Verify version sync
+      shell: bash
+      run: |
+        PKG_VER=$(node -p "require('./package.json').version")
+        MAN_VER=$(node -p "require('./manifest.json').version")
+        if [ "$PKG_VER" != "$MAN_VER" ]; then
+          echo "Version mismatch: package.json ($PKG_VER) != manifest.json ($MAN_VER)"
+          exit 1
+        fi
