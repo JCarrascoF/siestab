@@ -1,6 +1,6 @@
 {
   "name": "siestab",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Proactive Firefox MV3 tab suspender that frees RAM by putting inactive tabs to sleep",
   "license": "Apache-2.0",
   "repository": {
