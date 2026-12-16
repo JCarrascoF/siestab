@@ -1,13 +1,20 @@
 name: release
 
 # Every v* tag on main -> build + package AMO zips + create GitHub Release + submit to AMO.
-# Also callable via workflow_call from main.yml after auto-tag.
+# Also callable via workflow_call from main.yml after auto-tag, or via workflow_dispatch
+# to re-run a release (e.g. to retry a failed AMO submission).
 
 on:
   push:
     tags:
       - 'v*'
   workflow_call:
+    inputs:
+      tag:
+        description: 'App release tag to build and publish (defaults to github.ref_name)'
+        required: false
+        type: string
+  workflow_dispatch:
     inputs:
       tag:
         description: 'App release tag to build and publish (defaults to github.ref_name)'
@@ -64,6 +71,10 @@ jobs:
           TAG: ${{ steps.resolve.outputs.tag }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; skipping creation"
+            exit 0
+          fi
           PRERELEASE=""
           if [[ "$TAG" == *-* ]]; then
             PRERELEASE="--prerelease"
@@ -83,6 +94,8 @@ jobs:
     permissions:
       contents: read
     steps:
+      - uses: actions/checkout@v7
+
       - uses: actions/setup-node@v7
         with:
           node-version: 22
