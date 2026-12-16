@@ -46,7 +46,7 @@ const metadata = {
   },
   description: {
     "en-US": readmeToAmoDescription(readFileSync("README.en.md", "utf8")),
-    es: readmeToAmoDescription(readFileSync("README.md", "utf8")),
+    "es-ES": readmeToAmoDescription(readFileSync("README.md", "utf8")),
   },
   homepage: { "en-US": repoUrl },
   support_url: { "en-US": `${repoUrl}/issues` },
