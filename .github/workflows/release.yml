@@ -17,8 +17,8 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'App release tag to build and publish (defaults to github.ref_name)'
-        required: false
+        description: 'App release tag to build and publish (e.g. v1.0.1)'
+        required: true
         type: string
 
 jobs:
