@@ -1,6 +1,6 @@
 name: release
 
-# Every v* tag on main -> build + package AMO zips + create GitHub Release.
+# Every v* tag on main -> build + package AMO zips + create GitHub Release + submit to AMO.
 # Also callable via workflow_call from main.yml after auto-tag.
 
 on:
@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    outputs:
+      tag: ${{ steps.resolve.outputs.tag }}
     steps:
       - uses: actions/checkout@v7
 
@@ -72,3 +74,35 @@ jobs:
             --title "$TAG" \
             --generate-notes \
             $PRERELEASE
+
+  # Resilient AMO submission: runs after the GitHub Release exists and can be
+  # re-run independently if it fails. Uses web-ext to submit for signing.
+  submit-amo:
+    needs: build-release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Download packaged extension from GitHub Release
+        env:
+          TAG: ${{ needs.build-release.outputs.tag }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download "$TAG" --pattern siestab.zip
+          mkdir -p amo-payload
+          unzip -q siestab.zip -d amo-payload
+
+      - name: Submit to AMO for signing
+        env:
+          WEB_EXT_API_KEY: ${{ secrets.AMO_JWT_ISSUER }}
+          WEB_EXT_API_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+        run: |
+          npx --yes web-ext@10 sign \
+            --source-dir amo-payload \
+            --channel listed \
+            --approval-timeout 0 \
+            --no-input
