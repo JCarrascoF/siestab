@@ -23,6 +23,13 @@
 
 Unlike Firefox's built-in discard —which only triggers under OS memory pressure—, **siestab** proactively keeps your browser's RAM footprint low at all times.
 
+## Screenshots
+
+<p align="center">
+  <img src="screenshots/popup-dark.png" alt="Main popup with stats, timeout and whitelist" width="280" />
+  <img src="screenshots/popup-inspector-dark.png" alt="Live Inspector panel" width="280" />
+</p>
+
 ## Features
 
 - **Configurable auto-suspension**: checks inactive tabs every minute and discards those idle longer than your configured timeout (`5 min` default, `1–1440` min).

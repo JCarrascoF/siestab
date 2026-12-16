@@ -23,6 +23,13 @@
 
 A diferencia del mecanismo nativo de Firefox —que solo descarta pestañas cuando el sistema operativo entra en presión de memoria—, **siestab** actúa de forma continua y proactiva para mantener baja la huella de RAM en todo momento.
 
+## Capturas
+
+<p align="center">
+  <img src="screenshots/popup-dark.png" alt="Popup principal con estadísticas, timeout y whitelist" width="280" />
+  <img src="screenshots/popup-inspector-dark.png" alt="Panel Inspector en vivo" width="280" />
+</p>
+
 ## Características
 
 - **Suspensión automática configurable**: comprueba cada minuto las pestañas inactivas y descarta las que superen el tiempo configurado (`5 min` por defecto, ajustable entre `1` y `1440` min).
