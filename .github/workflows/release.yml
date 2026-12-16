@@ -114,8 +114,11 @@ jobs:
           WEB_EXT_API_KEY: ${{ secrets.AMO_JWT_ISSUER }}
           WEB_EXT_API_SECRET: ${{ secrets.AMO_JWT_SECRET }}
         run: |
+          # AMO requires a license for listed versions; siestab is Apache-2.0.
+          printf '%s' '{"version":{"license":"Apache-2.0"}}' > amo-metadata.json
           npx --yes web-ext@10 sign \
             --source-dir amo-payload \
             --channel listed \
             --approval-timeout 0 \
-            --no-input
+            --no-input \
+            --amo-metadata amo-metadata.json
