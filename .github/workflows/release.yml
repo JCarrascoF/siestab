@@ -143,7 +143,7 @@ jobs:
           WEB_EXT_API_SECRET: ${{ secrets.AMO_JWT_SECRET }}
           npm_config_loglevel: error
         run: |
-          npm install --no-save playwright@1
-          npx playwright install chromium
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
           node .github/scripts/capture-amo-screenshots.mjs amo-payload/src/popup/popup.html amo-screenshots
           node .github/scripts/sync-amo-previews.mjs amo-screenshots/popup-light.png amo-screenshots/popup-dark.png amo-screenshots/popup-inspector-light.png amo-screenshots/popup-inspector-dark.png
