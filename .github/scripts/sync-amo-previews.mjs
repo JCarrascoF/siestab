@@ -18,17 +18,9 @@ if (!listRes.ok) {
 }
 
 const existing = await listRes.json();
-const previews = Array.isArray(existing) ? existing : existing.results || [];
-for (const preview of previews) {
-  const delRes = await fetch(`${baseUrl}${preview.id}/`, {
-    method: "DELETE",
-    headers: { Authorization: `JWT ${createAmoJwt(issuer, secret)}` },
-  });
-  if (!delRes.ok) {
-    throw new Error(`Failed to delete AMO preview ${preview.id} (${delRes.status}): ${await delRes.text()}`);
-  }
-}
+const oldPreviews = Array.isArray(existing) ? existing : existing.results || [];
 
+// Upload new previews first so a failed POST never leaves the listing without screenshots.
 for (let i = 0; i < imagePaths.length; i++) {
   const filePath = imagePaths[i];
   const form = new FormData();
@@ -42,6 +34,16 @@ for (let i = 0; i < imagePaths.length; i++) {
   });
   if (!postRes.ok) {
     throw new Error(`Failed to upload AMO preview ${filePath} (${postRes.status}): ${await postRes.text()}`);
+  }
+}
+
+for (const preview of oldPreviews) {
+  const delRes = await fetch(`${baseUrl}${preview.id}/`, {
+    method: "DELETE",
+    headers: { Authorization: `JWT ${createAmoJwt(issuer, secret)}` },
+  });
+  if (!delRes.ok) {
+    throw new Error(`Failed to delete AMO preview ${preview.id} (${delRes.status}): ${await delRes.text()}`);
   }
 }
 
