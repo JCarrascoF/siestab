@@ -9,6 +9,7 @@
 </p>
 
 <p align="center">
+  <a href="https://addons.mozilla.org/firefox/addon/siestab/"><img src="https://img.shields.io/badge/Firefox-Add--on-FF7139?logo=firefox&logoColor=white" alt="Firefox Add-on" /></a>
   <a href="https://github.com/JCarrascoF/siestab/actions/workflows/ci.yml"><img src="https://github.com/JCarrascoF/siestab/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue.svg" alt="License: Apache 2.0" /></a>
 </p>
@@ -42,6 +43,10 @@ Unlike Firefox's built-in discard —which only triggers under OS memory pressur
   - *Suspend this tab*.
 - **Clean popup & live Inspector**: current-window stats (*Open / Suspended / Ready*), inline timeout & whitelist editing, quick actions (*Suspend all inactive now* / `Alt+Shift+S`), and an expandable **Inspector** panel.
 - **100% local & private**: zero telemetry, zero accounts, zero network requests (`data_collection_permissions: ["none"]`).
+
+## Installation
+
+Install **siestab** directly from [Mozilla Add-ons](https://addons.mozilla.org/firefox/addon/siestab/).
 
 ## Build Requirements
 
