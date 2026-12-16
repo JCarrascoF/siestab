@@ -4,7 +4,6 @@ const manifest = JSON.parse(readFileSync("manifest.json", "utf8"));
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 
 function normalizeRepoUrl(rawUrl) {
-  if (!rawUrl) return "";
   return rawUrl.replace(/^git\+/, "").replace(/\.git$/, "").replace(/\/$/, "");
 }
 
@@ -49,12 +48,8 @@ const metadata = {
     "en-US": readmeToAmoDescription(readFileSync("README.en.md", "utf8")),
     es: readmeToAmoDescription(readFileSync("README.md", "utf8")),
   },
-  ...(repoUrl
-    ? {
-        homepage: { "en-US": repoUrl },
-        support_url: { "en-US": `${repoUrl}/issues` },
-      }
-    : {}),
+  homepage: { "en-US": repoUrl },
+  support_url: { "en-US": `${repoUrl}/issues` },
   version: {
     license: pkg.license,
     ...(releaseNotes
