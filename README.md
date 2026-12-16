@@ -9,6 +9,7 @@
 </p>
 
 <p align="center">
+  <a href="https://addons.mozilla.org/firefox/addon/siestab/"><img src="https://img.shields.io/badge/Firefox-Add--on-FF7139?logo=firefox&logoColor=white" alt="Firefox Add-on" /></a>
   <a href="https://github.com/JCarrascoF/siestab/actions/workflows/ci.yml"><img src="https://github.com/JCarrascoF/siestab/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue.svg" alt="License: Apache 2.0" /></a>
 </p>
@@ -42,6 +43,10 @@ A diferencia del mecanismo nativo de Firefox —que solo descarta pestañas cuan
   - *Suspend this tab*.
 - **Popup minimalista con Inspector en vivo**: resumen de pestañas de la ventana actual (*Open / Suspended / Ready*), edición rápida de timeout y whitelist, acción manual (*Suspend all inactive now* / `Alt+Shift+S`) y panel **Inspector** desplegable.
 - **100% local y privado**: cero telemetría, cero cuentas, cero peticiones de red (`data_collection_permissions: ["none"]`).
+
+## Instalación
+
+Instala **siestab** directamente desde [Mozilla Add-ons](https://addons.mozilla.org/firefox/addon/siestab/).
 
 ## Requisitos y Build
 
