@@ -53,6 +53,7 @@ Mozilla Add-ons (AMO) **rejects duplicate version numbers**, so every new build 
 6. **Submit to AMO** (automated):
    - The `submit-amo` job in `.github/workflows/release.yml` downloads `siestab.zip` from the GitHub Release and submits it via `web-ext sign --channel=listed`, using the `AMO_JWT_ISSUER` / `AMO_JWT_SECRET` repository secrets. The submitted version goes to Mozilla review.
    - Manual fallback: download `siestab.zip` and `siestab-source.zip` from the GitHub Release and upload them to Mozilla Add-ons.
+   - Recovery: if `submit-amo` fails, re-run `release.yml` via `workflow_dispatch` with the `tag` input (e.g. `v1.0.1`). Release creation is idempotent (an existing GitHub Release is reused), so only the AMO submission is retried. Note: GitHub's "Re-run failed jobs" re-executes the workflow from the original commit and cannot pick up fixes, so dispatch is the supported retry path.
 
 Manual packaging fallback (do not commit `.zip` files to git):
 ```bash
