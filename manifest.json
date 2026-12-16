@@ -3,6 +3,7 @@
   "name": "siestab",
   "version": "1.0.1",
   "description": "Automatically suspend inactive Firefox tabs after N minutes",
+  "homepage_url": "https://github.com/JCarrascoF/siestab",
   "icons": {
     "48": "icons/logo.svg",
     "96": "icons/logo.svg",

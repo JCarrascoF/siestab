@@ -111,11 +111,14 @@ jobs:
 
       - name: Submit to AMO for signing
         env:
+          TAG: ${{ needs.build-release.outputs.tag }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           WEB_EXT_API_KEY: ${{ secrets.AMO_JWT_ISSUER }}
           WEB_EXT_API_SECRET: ${{ secrets.AMO_JWT_SECRET }}
         run: |
-          # AMO requires a license for listed versions; siestab is Apache-2.0.
-          printf '%s' '{"version":{"license":"Apache-2.0"}}' > amo-metadata.json
+          RELEASE_NOTES=$(gh release view "$TAG" --json body -q .body || true)
+          export RELEASE_NOTES
+          node .github/scripts/build-amo-metadata.mjs amo-metadata.json
           npx --yes web-ext@10 sign \
             --source-dir amo-payload \
             --channel listed \
